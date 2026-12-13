@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+:root {
+  /* Strict 3-Color Theme: Wood-Fired Obsidian */
+  --bg: #0c0a09;
+  --fg: #f3ece1;
+  --action: #ff5722;
+  --action-fg: #0c0a09;
+
+  /* Derived surface & neutral tokens via color-mix() — zero 4th hue */
+  --surface-1: color-mix(in srgb, var(--bg) 93%, var(--fg) 7%);
+  --surface-2: color-mix(in srgb, var(--bg) 87%, var(--fg) 13%);
+  --fg-muted: color-mix(in srgb, var(--fg) 62%, var(--bg) 38%);
+  --border-subtle: color-mix(in srgb, var(--fg) 13%, transparent);
+  --border-strong: color-mix(in srgb, var(--fg) 26%, transparent);
+  --action-hover: color-mix(in srgb, var(--action) 86%, var(--fg) 14%);
+  --action-soft: color-mix(in srgb, var(--action) 14%, transparent);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--action);
+  color: var(--action-fg);
+}
+
+/* Definitive Heading Geometry */
+.heading-hero {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(3rem, 7.5vw, 7rem);
+  line-height: 0.94;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+.heading-chapter {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2.1rem, 4.8vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.eyebrow-index {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--action);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
