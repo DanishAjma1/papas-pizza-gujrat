@@ -38,10 +38,10 @@ body {
 /* Definitive Heading Geometry */
 .heading-hero {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(3rem,7.5vw, 6rem);
-  line-height: 0.94;
-  letter-spacing: -0.035em;
-  font-weight: 600;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
 }
 
 .heading-chapter {
