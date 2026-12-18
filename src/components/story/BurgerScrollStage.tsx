@@ -9,7 +9,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-const TOTAL_FRAMES = 190;
+const TOTAL_FRAMES = 245;
 
 const BURGER_SPECS = [
   {
@@ -25,7 +25,7 @@ const BURGER_SPECS = [
   {
     index: "03",
     title: "Crunchy Spiced Zinger Fillet",
-    detail: "Hand-breaded whole thigh fillet—shatteringly crisp outside, juicy inside.",
+    detail: "Hand-breaded whole thigh fillet, shatteringly crisp outside, juicy inside.",
   },
   {
     index: "04",

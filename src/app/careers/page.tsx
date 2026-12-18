@@ -10,25 +10,25 @@ const ROLES = [
   {
     title: "Stone-Hearth Pizzaiolo",
     type: "Full-Time · Jinnah Rd, Gujrat",
-    shift: "4:00 PM – 2:30 AM",
+    shift: "4:00 PM - 2:30 AM",
     desc: "Hand-stretch 24-hour fermented dough, craft Crown Crust & Square Pizzas, and manage our 450°C stone hearth.",
   },
   {
     title: "Zinger & Fried Corner Chef",
     type: "Full-Time · Jinnah Rd, Gujrat",
-    shift: "3:00 PM – 2:00 AM",
+    shift: "3:00 PM - 2:00 AM",
     desc: "Prepare crispy hand-breaded Zinger fillets, Tower Burgers, Hot Wings, and Spin Rolls to order.",
   },
   {
     title: "Front-of-House & Floor Host",
     type: "Full-Time · Dining Hall",
-    shift: "1:00 PM – 11:00 PM",
+    shift: "1:00 PM - 11:00 PM",
     desc: "Deliver the cooperative, warm hospitality praised across 5,304+ Google reviews.",
   },
   {
     title: "Late-Night Delivery Rider",
     type: "Full-Time / Part-Time",
-    shift: "6:00 PM – 2:30 AM",
+    shift: "6:00 PM - 2:30 AM",
     desc: "Fast, safe delivery across Gharibpura, Jail Chowk, and surrounding Gujrat sectors.",
   },
 ];
@@ -108,7 +108,7 @@ export default function CareersPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-1)] lg:col-span-8">
             <video
-              src="/videos/chef.mp4"
+              src="/videos/chef-kitchen.mp4"
               autoPlay
               muted
               loop

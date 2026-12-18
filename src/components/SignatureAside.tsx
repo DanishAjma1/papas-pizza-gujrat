@@ -3,10 +3,30 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 const TOP_SELLING = [
-  { name: "Crown Crust", price: "From Rs 1,410", tag: "Kabab Rim" },
-  { name: "Square Pizza", price: "From Rs 750", tag: "Deep Pan" },
-  { name: "Spin Roll", price: "Rs 580", tag: "Oven Swirl" },
-  { name: "Crunchy Pasta", price: "Rs 750", tag: "Triple Cheese" },
+  {
+    name: "Crown Crust",
+    price: "From Rs 1,410",
+    tag: "Kabab Rim Signature",
+    image: "/images/products/crown-crust-hero.jpg",
+  },
+  {
+    name: "Square Pizza",
+    price: "From Rs 750",
+    tag: "Deep Pan Cut",
+    image: "/images/products/square-pizza.jpg",
+  },
+  {
+    name: "Spin Roll",
+    price: "Rs 580",
+    tag: "Oven Swirl",
+    image: "/images/products/spin-rolls.jpg",
+  },
+  {
+    name: "Crunchy Pasta",
+    price: "Rs 750",
+    tag: "Triple Cheese",
+    image: "/images/products/crunchi-pasta.jpg",
+  },
 ];
 
 export function SignatureAside() {
@@ -20,13 +40,20 @@ export function SignatureAside() {
         {TOP_SELLING.map((s) => (
           <li
             key={s.name}
-            className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-3"
+            className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg)] px-3 py-2.5"
           >
-            <div>
-              <p className="text-sm font-bold text-[var(--fg)]">{s.name}</p>
-              <p className="text-[11px] text-[var(--fg-muted)]">{s.tag}</p>
+            <div className="flex items-center gap-3">
+              <img
+                src={s.image}
+                alt={s.name}
+                className="h-10 w-10 shrink-0 rounded-lg object-cover"
+              />
+              <div>
+                <p className="text-sm font-bold text-[var(--fg)]">{s.name}</p>
+                <p className="text-[11px] text-[var(--fg-muted)]">{s.tag}</p>
+              </div>
             </div>
-            <span className="text-xs font-bold text-[var(--action)]">
+            <span className="shrink-0 text-xs font-bold text-[var(--action)]">
               {s.price}
             </span>
           </li>

@@ -4,18 +4,19 @@ import { ArrowUpRight } from "lucide-react";
 import { RESTAURANT } from "@/data/restaurant";
 import { EaseHeading } from "@/components/story/EaseHeading";
 import { RevealSection } from "@/components/story/RevealSection";
+import { SignatureAside } from "@/components/SignatureAside";
 
 const TIMELINE = [
   {
     year: "1998",
     title: "The First Stone Hearth in Gujrat",
     copy: "Opened on Jinnah Road near Jail Chowk, introducing authentic wood-fired pizza to Gharibpura.",
-    image: "/images/products/crown-pizza.jpg",
+    image: "/images/products/crown-crust-hero.jpg",
   },
   {
     year: "2008",
     title: "Square Cuts & Crown Crust",
-    copy: "Perfected our signature Square Shape Pizza and Seekh-Kabab Crown Rim—becoming a local family staple.",
+    copy: "Perfected our signature Square Shape Pizza and Seekh-Kabab Crown Rim, becoming a local family staple.",
     image: "/images/products/square-pizza.jpg",
   },
   {
@@ -32,11 +33,22 @@ const TIMELINE = [
   },
 ];
 
-const SIGNATURES = [
-  { name: "Crown Crust", price: "From Rs 1,410", tag: "Kabab Rim" },
-  { name: "Square Pizza", price: "From Rs 750", tag: "Deep Pan" },
-  { name: "Spin Roll", price: "Rs 580", tag: "Oven Swirl" },
-  { name: "Crunchy Pasta", price: "Rs 750", tag: "Triple Cheese" },
+const DAILY_RHYTHM = [
+  {
+    time: "1:00 PM",
+    title: "24-Hour Dough & Sauce Prep",
+    detail: "Cold-fermented dough balls portioned and special tomato-herb sauces simmered fresh.",
+  },
+  {
+    time: "7:00 PM",
+    title: "Family Dinner Rush",
+    detail: "Crown Crust, Square Pizzas, and Deals hit the 450°C stone hearth non-stop.",
+  },
+  {
+    time: "12:00 AM - 2:30 AM",
+    title: "Late-Night Gujrat Tradition",
+    detail: "Spin Rolls, Zinger Burgers, and hot pizzas served until the very last table.",
+  },
 ];
 
 export default function StoryPage() {
@@ -51,28 +63,38 @@ export default function StoryPage() {
         </EaseHeading>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
           {RESTAURANT.tagline} For nearly three decades, PaPa’s Pizza has been
-          more than a restaurant—it is Gujrat’s late-night gathering table.
+          more than a restaurant, it is Gujrat’s late-night gathering table.
         </p>
       </section>
 
-      {/* 02 / Philosophy */}
+      {/* 02 / Philosophy + Chef Prep Video */}
       <RevealSection className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid min-h-[40dvh] grid-cols-1 gap-8 rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-8 md:grid-cols-2 md:p-12">
-          <div className="self-center">
+        <div className="grid min-h-[40dvh] grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-8 md:grid-cols-2 md:p-12">
+          <div>
             <p className="eyebrow-index">02 / The Hearth Standard</p>
             <h2 className="heading-chapter mt-3 text-[var(--fg)]">
               450°C Stone. 24-Hour Dough.
             </h2>
+            <p className="mt-4 text-base leading-relaxed text-[var(--fg-muted)]">
+              Every dough ball is cold-fermented for 24 hours so the crust bakes
+              light, blistered, and crisp, whether you order a classic Chicken
+              Tikka, a Kabab Stuffer, or our signature Crown Crust Pizza.
+            </p>
           </div>
-          <p className="self-center text-base leading-relaxed text-[var(--fg-muted)]">
-            Every dough ball is cold-fermented for 24 hours so the crust bakes
-            light, blistered, and crisp—whether you order a classic Chicken
-            Tikka, a Kabab Stuffer, or our signature Square Shape Pizza.
-          </p>
+          <div className="overflow-hidden rounded-2xl border border-[var(--border-subtle)]">
+            <video
+              src="/videos/chef-prep.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
+              className="aspect-video w-full object-cover"
+            />
+          </div>
         </div>
       </RevealSection>
 
-      {/* 03 / Foundation Scroll-Story Cards + Sticky Signature Specialties Sidebar */}
+      {/* 03 / Foundation Scroll-Story Cards + Sticky Signature Aside */}
       <RevealSection className="mx-auto mt-20 max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           <div className="space-y-8 lg:col-span-8">
@@ -104,40 +126,9 @@ export default function StoryPage() {
             ))}
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-            <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-6">
-              <p className="eyebrow-index">Signature Specialties</p>
-              <h3 className="mt-2 text-xl font-extrabold text-[var(--fg)]">
-                What Built Our Name
-              </h3>
-              <ul className="mt-5 space-y-3">
-                {SIGNATURES.map((s) => (
-                  <li
-                    key={s.name}
-                    className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg)] px-4 py-3"
-                  >
-                    <div>
-                      <p className="text-sm font-bold text-[var(--fg)]">
-                        {s.name}
-                      </p>
-                      <p className="text-[11px] text-[var(--fg-muted)]">
-                        {s.tag}
-                      </p>
-                    </div>
-                    <span className="text-xs font-bold text-[var(--action)]">
-                      {s.price}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/menu"
-                className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--action)] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[var(--action-fg)]"
-              >
-                Full Menu <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </aside>
+          <div className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+            <SignatureAside />
+          </div>
         </div>
       </RevealSection>
 
@@ -156,25 +147,48 @@ export default function StoryPage() {
         </div>
       </RevealSection>
 
-      {/* 05 / Late-Night Culture */}
+      {/* 05 / The Late-Night Hearth Rhythm (3-Stage Timeline) */}
       <RevealSection className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex min-h-[40dvh] flex-col justify-center rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-8">
-          <p className="eyebrow-index">05 / Open Until 2:30 AM</p>
-          <p className="mt-2 text-sm text-[var(--fg-muted)]">
-            Serving hot stone-hearth meals for families, students, and night
-            owls near Jail Chowk.
-          </p>
+        <p className="eyebrow-index">05 / Daily Kitchen Rhythm</p>
+        <h2 className="heading-chapter mt-2 text-[var(--fg)]">
+          From Afternoon Prep to 2:30 AM.
+        </h2>
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {DAILY_RHYTHM.map((stage) => (
+            <div
+              key={stage.time}
+              className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-1)] p-6"
+            >
+              <span className="text-sm font-extrabold uppercase tracking-wider text-[var(--action)]">
+                {stage.time}
+              </span>
+              <h3 className="mt-3 text-lg font-bold text-[var(--fg)]">
+                {stage.title}
+              </h3>
+              <p className="mt-2 text-sm text-[var(--fg-muted)]">
+                {stage.detail}
+              </p>
+            </div>
+          ))}
         </div>
       </RevealSection>
 
       {/* 06 / CTA */}
       <RevealSection className="mx-auto mt-16 max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)]"
-        >
-          Visit Us on Jinnah Rd <ArrowUpRight className="h-4 w-4" />
-        </Link>
+        <div className="flex flex-wrap gap-4">
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)]"
+          >
+            Visit Us on Jinnah Rd <ArrowUpRight className="h-4 w-4" />
+          </Link>
+          <Link
+            href="/branches"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)]"
+          >
+            All 5 Branches <ArrowUpRight className="h-4 w-4" />
+          </Link>
+        </div>
       </RevealSection>
     </div>
   );

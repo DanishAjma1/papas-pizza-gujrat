@@ -7,7 +7,7 @@
   --action: #ff5722;
   --action-fg: #0c0a09;
 
-  /* Derived surface & neutral tokens via color-mix() — zero 4th hue */
+  /* Derived surface & neutral tokens via color-mix() - zero 4th hue */
   --surface-1: color-mix(in srgb, var(--bg) 93%, var(--fg) 7%);
   --surface-2: color-mix(in srgb, var(--bg) 87%, var(--fg) 13%);
   --fg-muted: color-mix(in srgb, var(--fg) 62%, var(--bg) 38%);

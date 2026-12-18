@@ -19,7 +19,7 @@ const syne = Syne({
 });
 
 export const metadata: Metadata = {
-  title: "Gujrat PaPa’s Pizza — Wood-Fired Since 1998 | Open Until 2:30 AM",
+  title: "Gujrat PaPa’s Pizza - Wood-Fired Since 1998 | Open Until 2:30 AM",
   description:
     "Gujrat's iconic stone-hearth pizzeria on Jinnah Rd. 4.7★ across 5,304+ reviews. Famous for Crown Pizza, Square Shape Pizza, Spin Rolls, Kabab Stuffer & Crunchi Pasta.",
 };

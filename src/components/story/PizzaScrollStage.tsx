@@ -28,7 +28,7 @@ const PIZZA_BEATS = [
   {
     index: "04",
     title: "450°C Stone-Hearth Bake",
-    detail: "Blistered in 90 seconds—served piping hot until 2:30 AM.",
+    detail: "Blistered in 90 seconds, served piping hot until 2:30 AM.",
   },
 ];
 
@@ -96,8 +96,8 @@ export function PizzaScrollStage() {
                 className="relative z-10 h-full w-full will-change-transform"
               >
                 <img
-                  src="/images/products/crown-pizza.jpg"
-                  alt="Stone-hearth Crown Crust Pizza"
+                  src="/images/products/crown-crust-hero.jpg"
+                  alt="Signature Star-Shaped Crown Crust Pizza"
                   className="h-full w-full rounded-full object-cover"
                   style={{
                     maskImage:

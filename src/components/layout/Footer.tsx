@@ -13,7 +13,7 @@ export function Footer() {
             <BrandLogo />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-[var(--fg-muted)]">
               {RESTAURANT.tagline} Gujrat’s pioneer stone-hearth pizzeria on
-              Jinnah Road—serving Crown Pizza, Square Cuts, Spin Rolls, and
+              Jinnah Road, serving Crown Pizza, Square Cuts, Spin Rolls, and
               Crunchi Pasta until 2:30 AM.
             </p>
             <div className="mt-6 space-y-2 text-sm text-[var(--fg-muted)]">

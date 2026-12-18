@@ -17,7 +17,7 @@ export default function AdminContactPage() {
           I’ll Be There.
         </EaseHeading>
         <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
-          You don’t need to worry about any kind of web-related issues—from
+          You don’t need to worry about any kind of web-related issues, from
           making this full website live and managing menu/price updates to
           performance, hosting, and custom features, I’ve got you covered.
         </p>

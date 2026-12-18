@@ -40,6 +40,21 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
   const lastY = useRef(0);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openDropdown = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    setDropdownOpen(true);
+  };
+
+  const scheduleCloseDropdown = () => {
+    closeTimer.current = setTimeout(() => {
+      setDropdownOpen(false);
+    }, 180);
+  };
 
   const {
     entries,
@@ -128,35 +143,43 @@ export function Navbar() {
               );
             })}
 
-            {/* Dropdown Listing */}
+            {/* Dropdown Listing with Seamless Hover Bridge */}
             <div
               className="relative"
-              onMouseEnter={() => setDropdownOpen(true)}
-              onMouseLeave={() => setDropdownOpen(false)}
+              onMouseEnter={openDropdown}
+              onMouseLeave={scheduleCloseDropdown}
             >
               <button
                 type="button"
                 onClick={() => setDropdownOpen((v) => !v)}
-                className="inline-flex items-center gap-1 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
+                aria-expanded={dropdownOpen}
+                className="inline-flex items-center gap-1 py-2 text-sm font-medium text-[var(--fg-muted)] transition-colors hover:text-[var(--fg)]"
               >
-                Explore <ChevronDown className="h-3.5 w-3.5" />
+                Explore{" "}
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                    dropdownOpen ? "rotate-180 text-[var(--action)]" : ""
+                  }`}
+                />
               </button>
               {dropdownOpen && (
-                <div className="absolute top-full left-0 mt-2 w-44 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-2 shadow-xl">
-                  {EXPLORE_DROPDOWN.map((item) => (
-                    <Link
-                      key={item.href}
-                      href={item.href}
-                      onClick={() => setDropdownOpen(false)}
-                      className={`block rounded-xl px-3 py-2 text-sm transition-colors ${
-                        pathname === item.href
-                          ? "bg-[var(--action-soft)] font-bold text-[var(--action)]"
-                          : "text-[var(--fg-muted)] hover:bg-[var(--bg)] hover:text-[var(--fg)]"
-                      }`}
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
+                <div className="absolute top-full left-0 z-50 pt-1">
+                  <div className="w-48 rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-2 shadow-2xl backdrop-blur-md">
+                    {EXPLORE_DROPDOWN.map((item) => (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setDropdownOpen(false)}
+                        className={`block rounded-xl px-3.5 py-2.5 text-sm transition-colors ${
+                          pathname === item.href
+                            ? "bg-[var(--action-soft)] font-bold text-[var(--action)]"
+                            : "text-[var(--fg-muted)] hover:bg-[var(--bg)] hover:text-[var(--fg)]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

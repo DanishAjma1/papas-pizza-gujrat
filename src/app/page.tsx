@@ -6,6 +6,7 @@ import { PizzaScrollStage } from "@/components/story/PizzaScrollStage";
 import { BurgerScrollStage } from "@/components/story/BurgerScrollStage";
 import { CanvasVideoScrubber } from "@/components/story/CanvasVideoScrubber";
 import { LetterReveal } from "@/components/story/LetterReveal";
+import { HeroCrownPizza } from "@/components/story/HeroCrownPizza";
 import { MenuCard } from "@/components/MenuCard";
 
 export default function HomePage() {
@@ -20,45 +21,50 @@ export default function HomePage() {
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 65% 50% at 50% 25%, color-mix(in srgb, var(--action) 14%, transparent), transparent 70%)",
+              "radial-gradient(ellipse 65% 50% at 50% 25%, color-mix(in srgb, var(--action) 14%, transparent), transparent 70%), radial-gradient(ellipse 40% 50% at 8% 82%, rgba(56, 189, 248, 0.08), transparent 70%)",
           }}
         />
 
-        <div className="relative z-10 mx-auto my-auto w-full max-w-7xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)]">
-            <Star className="h-3.5 w-3.5 fill-[var(--action)] text-[var(--action)]" />
-            <span>
-              {RESTAURANT.rating}★ ({RESTAURANT.reviewCount} Reviews) · Jinnah Rd, Gujrat
-            </span>
+        <div className="relative z-10 mx-auto my-auto grid w-full max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-1)] px-3.5 py-1.5 text-xs font-medium text-[var(--fg-muted)]">
+              <Star className="h-3.5 w-3.5 fill-[var(--action)] text-[var(--action)]" />
+              <span>
+                {RESTAURANT.rating}★ ({RESTAURANT.reviewCount} Reviews) · Jinnah Rd, Gujrat
+              </span>
+            </div>
+
+            <h1 className="heading-hero mt-6 max-w-5xl text-[var(--fg)]">
+              <LetterReveal text="Gujrat’s Original Hearth." accentWord="Hearth." />
+              <br />
+              <LetterReveal text="Open Until 2:30 AM." />
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+              Since {RESTAURANT.since}, PaPa’s Pizza has fired stone-hearth Crown
+              Crust Pizzas, Square Cuts, Spin Rolls, and Crunchi Pasta near Jail
+              Chowk, Gharibpura.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link
+                href="/menu"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)] transition-colors hover:bg-[var(--action-hover)]"
+              >
+                Explore Full Menu <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <a
+                href={RESTAURANT.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:border-[var(--fg)]"
+              >
+                <Phone className="h-4 w-4 text-[var(--action)]" />
+                Call {RESTAURANT.phone}
+              </a>
+            </div>
           </div>
 
-          <h1 className="heading-hero mt-6 max-w-5xl text-[var(--fg)]">
-            <LetterReveal text="Gujrat’s Original Hearth." accentWord="Hearth." />
-            <br />
-            <LetterReveal text="Open Until 2:30 AM." />
-          </h1>
-
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
-            Since {RESTAURANT.since}, PaPa’s Pizza has fired stone-hearth Crown
-            Pizzas, Square Cuts, Spin Rolls, and Crunchi Pasta near Jail Chowk,
-            Gharibpura.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link
-              href="/menu"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)] transition-colors hover:bg-[var(--action-hover)]"
-            >
-              Explore Full Menu <ArrowUpRight className="h-4 w-4" />
-            </Link>
-            <a
-              href={RESTAURANT.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)] transition-colors hover:border-[var(--fg)]"
-            >
-              <Phone className="h-4 w-4 text-[var(--action)]" />
-              Call {RESTAURANT.phone}
-            </a>
-          </div>
+          {/* Signature Crown Crust Hero Spotlight with Circular Mixing Animation */}
+          <HeroCrownPizza />
         </div>
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between text-xs uppercase tracking-widest text-[var(--fg-muted)]">
@@ -92,7 +98,7 @@ export default function HomePage() {
           </div>
           <div>
             <p className="text-3xl font-extrabold text-[var(--action)]">
-              Rs 1k–6k
+              Rs 1k-6k
             </p>
             <p className="mt-1 text-xs uppercase tracking-wider text-[var(--fg-muted)]">
               Per Person · Deals Available
@@ -102,17 +108,27 @@ export default function HomePage() {
       </section>
 
       {/* 03 / The Heritage */}
-      <section className="mx-auto flex min-h-[40dvh] max-w-7xl flex-col justify-center px-4 py-20 sm:px-6 lg:px-8">
-        <p className="eyebrow-index">03 / Since 1998</p>
-        <h2 className="heading-chapter mt-3 max-w-4xl text-[var(--fg)]">
-          Wood-Fired Heritage. Zero Shortcuts.
-        </h2>
-        <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
-          Before late-night delivery apps existed, families and students in
-          Gujrat gathered at Gharibpura for one reason: blazing stone-hearth
-          crusts, kabab-stuffed rims, and generous portions served with genuine
-          warmth.
-        </p>
+      <section className="relative mx-auto flex min-h-[40dvh] max-w-7xl flex-col justify-center overflow-hidden px-4 py-20 sm:px-6 lg:px-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 40% 60% at 95% 50%, rgba(56, 189, 248, 0.07), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10">
+          <p className="eyebrow-index">03 / Since 1998</p>
+          <h2 className="heading-chapter mt-3 max-w-4xl text-[var(--fg)]">
+            Wood-Fired Heritage. Zero Shortcuts.
+          </h2>
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--fg-muted)] sm:text-lg">
+            Before late-night delivery apps existed, families and students in
+            Gujrat gathered at Gharibpura for one reason: blazing stone-hearth
+            crusts, kabab-stuffed rims, and generous portions served with genuine
+            warmth.
+          </p>
+        </div>
       </section>
 
       {/* 03b / Frame-by-Frame Video Scrubbing */}
@@ -125,59 +141,149 @@ export default function HomePage() {
       <BurgerScrollStage />
 
       {/* 06 / Signature Alcoves */}
-      <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <p className="eyebrow-index">06 / Signature Alcoves</p>
-            <h2 className="heading-chapter mt-3 text-[var(--fg)]">
-              Gujrat’s Most Ordered.
-            </h2>
-          </div>
-          <Link
-            href="/menu"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--action)] hover:underline"
-          >
-            View All 13+ Dishes <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {signatureItems.map((item) => (
-            <MenuCard key={item.id} item={item} />
-          ))}
-        </div>
-      </section>
-
-      {/* 07 / Late-Night Deals & Dining Modes */}
-      <section className="border-y border-[var(--border-subtle)] bg-[var(--surface-1)] py-24">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          <div className="lg:col-span-6">
-            <p className="eyebrow-index">07 / Deals & Dining</p>
-            <h2 className="heading-chapter mt-3 text-[var(--fg)]">
-              All You Can Eat & Happy-Hour.
-            </h2>
-            <p className="mt-4 max-w-xl text-base text-[var(--fg-muted)]">
-              From Deal 1 (Small Pizza + Creamy Pasta) to family square-cut
-              feasts and vegetarian options, every table is built for sharing.
-            </p>
+      <section className="relative overflow-hidden py-24">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 38% 55% at 6% 40%, rgba(56, 189, 248, 0.07), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="eyebrow-index">06 / Signature Alcoves</p>
+              <h2 className="heading-chapter mt-3 text-[var(--fg)]">
+                Gujrat’s Most Ordered.
+              </h2>
+            </div>
             <Link
-              href="/deals"
-              className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--action-fg)]"
+              href="/menu"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[var(--action)] hover:underline"
             >
-              Explore Deals <ArrowUpRight className="h-4 w-4" />
+              View All 40+ Menu Items <ArrowUpRight className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-6">
-            {RESTAURANT.highlights.map((h) => (
-              <div
-                key={h}
-                className="flex flex-col justify-between rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)] p-6"
-              >
-                <span className="h-2 w-2 rounded-full bg-[var(--action)]" />
-                <p className="mt-6 text-lg font-bold text-[var(--fg)]">{h}</p>
-              </div>
+          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {signatureItems.map((item) => (
+              <MenuCard key={item.id} item={item} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 07 / Dine-In Experiences Bento */}
+      <section className="border-y border-[var(--border-subtle)] bg-[var(--surface-1)] py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="eyebrow-index">07 / Dine-In Experiences</p>
+            <h2 className="heading-chapter mt-3 text-[var(--fg)]">
+              All You Can Eat. Happy-Hour Feasts.
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[var(--fg-muted)]">
+              From Deal 1 (Small Pizza + Creamy Pasta) to unlimited dine-in
+              sessions and dedicated vegetarian stone-hearth crusts, every table
+              is built for sharing.
+            </p>
+            <div className="mt-6 inline-flex flex-wrap items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--bg)] px-4 py-2 text-xs font-semibold text-[var(--fg-muted)]">
+              <span>Daily Dining</span>
+              <span className="text-[var(--action)]">·</span>
+              <span>Rs 1,000-6,000</span>
+              <span className="text-[var(--action)]">·</span>
+              <span>Open Until 2:30 AM</span>
+            </div>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link
+                href="/deals"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-6 py-3 text-xs font-bold uppercase tracking-wider text-[var(--action-fg)] transition-colors hover:bg-[var(--action-hover)]"
+              >
+                Explore All 7 Deals <ArrowUpRight className="h-4 w-4" />
+              </Link>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-5 py-3 text-xs font-semibold text-[var(--fg)] transition-colors hover:border-[var(--fg)]"
+              >
+                Reserve a Table
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)]">
+              <video
+                src="/videos/pasta-toss.mp4"
+                autoPlay
+                muted
+                loop
+                playsInline
+                className="aspect-[4/3] w-full object-cover opacity-80 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="border-t border-[var(--border-subtle)] p-5">
+                <p className="eyebrow-index">Unlimited Refills</p>
+                <h3 className="mt-1 text-lg font-extrabold text-[var(--fg)]">
+                  All You Can Eat
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  Rotating stone-hearth slices, creamy pasta sides, and
+                  cooperative table service.
+                </p>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)]">
+              <img
+                src="/images/products/pizza-fries.jpg"
+                alt="Happy-Hour Pizza Fries and Spin Rolls"
+                className="aspect-[4/3] w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="border-t border-[var(--border-subtle)] p-5">
+                <p className="eyebrow-index">Afternoon & Late Night</p>
+                <h3 className="mt-1 text-lg font-extrabold text-[var(--fg)]">
+                  Happy-Hour Food
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  Spin Rolls, Pizza Fries, and Oven-Baked Wings at special
+                  happy-hour pricing.
+                </p>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)]">
+              <img
+                src="/images/products/cheese-lover.jpg"
+                alt="Vegetarian 3-Cheese Wood-Fired Pizza"
+                className="aspect-[4/3] w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="border-t border-[var(--border-subtle)] p-5">
+                <p className="eyebrow-index">100% Meat-Free</p>
+                <h3 className="mt-1 text-lg font-extrabold text-[var(--fg)]">
+                  Vegetarian Hearth
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  Dedicated 3-cheese blends, fresh garden toppings, and grilled
+                  cheese melts.
+                </p>
+              </div>
+            </div>
+
+            <div className="group relative overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg)]">
+              <img
+                src="/images/products/crown-crust-hero.jpg"
+                alt="450°C Stone-Fired Crown Crust Pizza"
+                className="aspect-[4/3] w-full object-cover opacity-85 transition-transform duration-500 group-hover:scale-105"
+              />
+              <div className="border-t border-[var(--border-subtle)] p-5">
+                <p className="eyebrow-index">Blistered On Demand</p>
+                <h3 className="mt-1 text-lg font-extrabold text-[var(--fg)]">
+                  450°C Stone-Fired Craft
+                </h3>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--fg-muted)]">
+                  24-hour cold-fermented dough baked crisp until 2:30 AM daily.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -252,34 +358,44 @@ export default function HomePage() {
 
       {/* 10 / Resolution CTA */}
       <section className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-8 sm:p-14">
-          <p className="eyebrow-index">10 / Visit Tonight</p>
-          <h2 className="heading-chapter mt-3 max-w-3xl text-[var(--fg)]">
-            Jinnah Road’s Hearth Is Lit Until 2:30 AM.
-          </h2>
-          <div className="mt-6 flex flex-wrap gap-6 text-sm text-[var(--fg-muted)]">
-            <span className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[var(--action)]" />
-              {RESTAURANT.address}
-            </span>
-            <span className="flex items-center gap-2">
-              <Clock className="h-4 w-4 text-[var(--action)]" />
-              {RESTAURANT.hours}
-            </span>
-          </div>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <a
-              href={RESTAURANT.phoneHref}
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)]"
-            >
-              <Phone className="h-4 w-4" /> Call {RESTAURANT.phone}
-            </a>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)]"
-            >
-              Directions & Hours <ArrowUpRight className="h-4 w-4" />
-            </Link>
+        <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-1)] p-8 sm:p-14">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(ellipse 45% 60% at 92% 15%, rgba(56, 189, 248, 0.08), transparent 70%)",
+            }}
+          />
+          <div className="relative z-10">
+            <p className="eyebrow-index">10 / Visit Tonight</p>
+            <h2 className="heading-chapter mt-3 max-w-3xl text-[var(--fg)]">
+              Jinnah Road’s Hearth Is Lit Until 2:30 AM.
+            </h2>
+            <div className="mt-6 flex flex-wrap gap-6 text-sm text-[var(--fg-muted)]">
+              <span className="flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-[var(--action)]" />
+                {RESTAURANT.address}
+              </span>
+              <span className="flex items-center gap-2">
+                <Clock className="h-4 w-4 text-[var(--action)]" />
+                {RESTAURANT.hours}
+              </span>
+            </div>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <a
+                href={RESTAURANT.phoneHref}
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--action)] px-7 py-3.5 text-sm font-bold uppercase tracking-wider text-[var(--action-fg)]"
+              >
+                <Phone className="h-4 w-4" /> Call {RESTAURANT.phone}
+              </a>
+              <Link
+                href="/contact"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-3.5 text-sm font-semibold text-[var(--fg)]"
+              >
+                Directions & Hours <ArrowUpRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>

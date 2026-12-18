@@ -8,7 +8,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 
-const TOTAL_FRAMES = 61;
+const TOTAL_FRAMES = 79;
 
 export function CanvasVideoScrubber() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -67,11 +67,19 @@ export function CanvasVideoScrubber() {
       <div
         className={
           reduced
-            ? "mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
+            ? "relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"
             : "sticky top-0 flex min-h-[100dvh] items-center overflow-hidden py-16"
         }
       >
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 45% 60% at 92% 45%, rgba(56, 189, 248, 0.08), transparent 72%)",
+          }}
+        />
+        <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <div className="relative overflow-hidden rounded-3xl border border-[var(--border-strong)] bg-[var(--surface-1)]">
               <canvas
@@ -82,7 +90,7 @@ export function CanvasVideoScrubber() {
                 style={reduced ? undefined : { opacity: badgeOpacity }}
                 className="pointer-events-none absolute bottom-4 left-4 rounded-full border border-[var(--border-strong)] bg-[color-mix(in_srgb,var(--bg)_82%,transparent)] px-3.5 py-1.5 text-xs font-bold uppercase tracking-widest text-[var(--action)] backdrop-blur-md"
               >
-                Scroll-Scrubbed Hearth · 61 Frames
+                450°C Stone Hearth · Est. 1998
               </motion.div>
             </div>
           </div>
@@ -96,7 +104,7 @@ export function CanvasVideoScrubber() {
               Every Frame Fired Fresh.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-[var(--fg-muted)]">
-              Scroll to scrub through our stone-hearth kitchen in real time—from
+              Scroll to scrub through our stone-hearth kitchen in real time, from
               hand-stretched 24-hour dough to blistered mozzarella pull.
             </p>
           </motion.div>
